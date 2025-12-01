@@ -1,0 +1,17 @@
+[package]
+name = "{{project-name}}"
+version = "0.1.0"
+edition = "2024"
+authors = ["{{authors}}"]
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+lto = true
+strip = true
+
+[dependencies]
+duckdb = { version = "1.4.2", features = ["vtab-loadable"] }
+duckdb-ext-macros = "0.1.0"
+libduckdb-sys = { version = "1.4.2", features = ["loadable-extension"] }
